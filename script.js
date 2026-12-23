@@ -21,3 +21,17 @@ document.querySelector(".esquerda").onclick = () => {
     });
 }
 });
+
+const elementos = document.querySelectorAll(".revelar");
+const observador = new IntersectionObserver((entradas) => {
+    entradas.forEach((entradas) => {
+
+        if (entradas.isIntersecting) {
+            entradas.target.classList.add("ativo");
+        }
+    });
+});
+
+    elementos.forEach((elemento) => {
+        observador.observe(elemento);
+});
